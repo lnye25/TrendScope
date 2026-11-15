@@ -1,7 +1,7 @@
 import sqlite3
 import pandas as pd
 
-DB_PATH = "trendscope.db"
+DB_PATH = "data/trendscope.db"
 TABLE = None
 COL_DATE = "pub_date"
 

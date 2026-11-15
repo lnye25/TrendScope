@@ -3,10 +3,11 @@ import re
 import sqlite3
 from datetime import datetime
 from email.utils import parsedate_to_datetime
+from pathlib import Path
 
 import pandas as pd
 
-DB_PATH = "trendscope.db"
+DB_PATH = str(Path(__file__).parent / "data" / "trendscope.db")
 
 TAG_RE = re.compile(r"<[^>]+>")
 SPACE_RE = re.compile(r"\s+")
@@ -56,6 +57,7 @@ def get_conn():
 
 
 def init_db():
+    Path(DB_PATH).parent.mkdir(exist_ok=True)
     with get_conn() as conn:
         conn.execute(
             """
