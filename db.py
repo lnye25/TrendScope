@@ -66,9 +66,10 @@ def init_db():
                 keyword TEXT NOT NULL,
                 title TEXT NOT NULL,
                 description TEXT,
-                url TEXT NOT NULL UNIQUE,
+                url TEXT NOT NULL,
                 pub_date TEXT NOT NULL,
-                collected_at TEXT NOT NULL
+                collected_at TEXT NOT NULL,
+                UNIQUE(keyword, url)
             )
             """
         )
